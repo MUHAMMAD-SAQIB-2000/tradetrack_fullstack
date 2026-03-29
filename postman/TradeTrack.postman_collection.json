@@ -1,0 +1,172 @@
+{
+  "info": {
+    "name": "TradeTrack API",
+    "description": "Part A: Users & Trades CRUD (unauthenticated).\n\n**Variables:** `baseUrl`, `userId`, `tradeId`.\n\n**Later:** Add Authorization Bearer `{{accessToken}}` when JWT lands (Part B).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "userId",
+      "value": "1"
+    },
+    {
+      "key": "tradeId",
+      "value": "1"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "Get user by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Create user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"trader@example.com\",\n  \"fullName\": \"Jordan Trader\"\n}"
+            },
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "Update user",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"trader@example.com\",\n  \"fullName\": \"Jordan T. Updated\"\n}"
+            },
+            "url": "{{baseUrl}}/api/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Delete user",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/{{userId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trades",
+      "item": [
+        {
+          "name": "List trades",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/trades"
+          }
+        },
+        {
+          "name": "Get trade by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/trades/{{tradeId}}"
+          }
+        },
+        {
+          "name": "Create trade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"symbol\": \"AAPL\",\n  \"quantity\": 10,\n  \"price\": 198.5,\n  \"side\": \"BUY\",\n  \"userId\": {{userId}},\n  \"executedAt\": null\n}"
+            },
+            "url": "{{baseUrl}}/api/trades"
+          },
+          "description": "Set `userId` to a valid user or remove the line for standalone trade. `executedAt` optional ISO-8601 (e.g. \"2026-03-29T12:00:00Z\"); null = now."
+        },
+        {
+          "name": "Create trade (minimal)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"symbol\": \"MSFT\",\n  \"quantity\": 5,\n  \"price\": 420,\n  \"side\": \"SELL\"\n}"
+            },
+            "url": "{{baseUrl}}/api/trades"
+          }
+        },
+        {
+          "name": "Update trade",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"symbol\": \"AAPL\",\n  \"quantity\": 20,\n  \"price\": 200,\n  \"side\": \"SELL\",\n  \"userId\": {{userId}},\n  \"executedAt\": \"2026-03-29T14:30:00Z\"\n}"
+            },
+            "url": "{{baseUrl}}/api/trades/{{tradeId}}"
+          },
+          "description": "`userId` may be null in JSON if API allows — currently use a number or omit key only if your DTO treats missing as null (here include null explicitly if needed)."
+        },
+        {
+          "name": "Delete trade",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/trades/{{tradeId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

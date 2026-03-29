@@ -1,0 +1,265 @@
+-- My Prompt
+---
+Give me idea of a spring boot project that can help me understand by coding and building the project the following.
+1. Multi Role Authentication System (Implementing custom UserDetailsService, Securing endpoints with annotations)
+2. Realtime data updates (kind of like mimic a system that is recieving hundreds of records in seconds or minutes, updates the database without losing data or making it unuseable and in future plot this data on charts in realtime, kinda like how orders or stocks chart updates in realtime kinda like real-time data streams)
+3. System Architecture
+4. Advanced JPA (Views, Criteria Queries, Database Query optimization, Database retentions, Data validation, Multi-table database relationships)
+5. Custom Annotations
+6. Audit Loggings
+7. Eureka, Message Broking, Rabbit MQ
+8. Docker/Kubernetes (whatever is best for beginners)
+9. API Gateways with rate limiting
+10. See if we can Include Multi tenancy here (but how?)
+11. Caching
+12. CQRS (Command Query Responsibility Segregation) and Event Sourcing
+13. Integrate with monitoring tools like Prometheus and Grafana
+14. Possible DSA implementations
+15. Design Patterns where applicable
+16. RESTful architecture principles
+17. Implementing global exception handling 
+18. Documenting APIs with Swagger/OpenAPI
+19. Managing session state
+20. WebSocket programming with STOMP (Managing persistent connections, Broadcasting to multiple clients, Implementing pub/sub patterns, Handling disconnects gracefully)
+21. Creating download endpoints (Reports maybe, Handling multipart requests
+Working with file systems, Implementing file validation, Managing metadata in databases)
+22. Sending emails with Spring Boot (Job Scheduling)
+23. Realtime Notification System
+24. Deployment on a VM on Azure
+
+What will this project be called though? and list the above mentioned step by step that from what i should start first and what at end.
+You will not provide me with code but steps that'll help me setup all these and guide me through these.
+You will help me understand system design and architecture here.
+the goal is to build it myself by exploring and only taking AI's help in building it rather than having AI write all the code as it has made my self weak and lame. 
+
+Tech Stack
+Database: Postgres
+Backend: Java 17 (Spring Boot with maven - latest stable)
+Frontend: React with Type Script (Redux in Future)
+
+others: whatever suits best, I'll be using intelliJ IDE.
+
+Please ask me any details possible and then we can proceed, just as started what dependencies do I need.
+----
+
+
+🔥 Project Concept
+
+We need a project idea big enough to justify all the features you listed:
+💡 “TradeTrack: A Real-Time Multi-Tenant Trading & Analytics Platform”
+
+Core idea:
+A platform where multiple tenants (companies/users) can sign up, create accounts, and see real-time financial or inventory transactions (e.g., stock trades, order logs, or IoT metrics).
+
+Why this idea works:
+
+Real-time updates make sense (stock ticks/orders/logs).
+
+Multi-role auth fits (Admin, Tenant Admin, Trader/User).
+
+CQRS/Event Sourcing fits naturally (commands = place orders, queries = chart history).
+
+Messaging fits (RabbitMQ can deliver live updates).
+
+Monitoring fits (watch metrics like trades/sec).
+
+Scalable microservices architecture (Eureka, API Gateway, Kubernetes).
+
+Perfect for dashboards and notifications.
+
+This project is complex but achievable if you approach it incrementally.
+
+🛠️ Phase-by-Phase Learning & Implementation Roadmap
+
+We’ll build this iteratively so you don’t get overwhelmed. Each step will introduce dependencies, concepts, and architecture gradually.
+
+🔹 PHASE 1: Foundational Setup (Local Dev Environment)
+
+Goal: Get the base Spring Boot + Postgres backend running with a clean structure.
+
+Setup Base Project
+
+Spring Boot (Maven, Java 17)
+
+PostgreSQL integration
+
+Flyway or Liquibase for DB migrations
+
+Spring Data JPA
+
+Spring Web
+
+Spring DevTools
+
+Lombok (optional, but helpful)
+
+Testing (JUnit, Mockito)
+
+Basic REST API
+
+Create simple CRUD endpoints (Users, Trades table)
+
+Learn REST conventions and layering (Controller → Service → Repository)
+
+Global Exception Handling
+
+Implement @ControllerAdvice & @ExceptionHandler
+
+Create consistent API response structure
+
+Basic Swagger/OpenAPI Documentation
+
+Integrate springdoc-openapi-ui
+
+🔹 PHASE 2: Authentication & Multi-Role Access
+
+Goal: Lock the API down and implement clean user roles.
+
+Spring Security Setup
+
+Implement UserDetailsService, JWT Authentication
+
+Roles: SUPER_ADMIN, TENANT_ADMIN, TRADER
+
+Secure endpoints with @PreAuthorize
+
+Multi-Tenancy (Start Simple)
+
+Option 1: Schema-based (separate schema per tenant)
+
+Option 2: Column-based (tenant_id in tables)
+
+Use Hibernate Multi-Tenant support
+
+🔹 PHASE 3: Data Ingestion & Real-Time Updates
+
+Goal: Start simulating real-world data streaming.
+
+Data Simulation Script
+
+Write a scheduled job (Spring Scheduler) or separate service that writes hundreds of trade/order records to Postgres.
+
+WebSocket + STOMP
+
+Build a live dashboard in React to consume real-time updates.
+
+Add Pub/Sub pattern via RabbitMQ (Broker → WebSocket → Frontend).
+
+Caching
+
+Introduce Redis for caching leaderboard stats or latest orders.
+
+🔹 PHASE 4: CQRS + Event Sourcing
+
+Goal: Clean separation of writes/reads and implement event-driven persistence.
+
+CQRS Architecture
+
+Commands (place trade) → RabbitMQ → EventStore
+
+Queries (read trades) → Read DB
+
+Event Sourcing: Store “trade_placed” events and replay if needed.
+
+🔹 PHASE 5: Microservices & Scalability
+
+Goal: Start breaking out services and introducing resilience.
+
+Split Services
+
+Auth Service
+
+Trade Service
+
+Notification Service
+
+Eureka Service Discovery
+
+Register all microservices
+
+Spring Cloud API Gateway
+
+Add rate limiting and centralized routing
+
+🔹 PHASE 6: Advanced Features
+
+Goal: Deepen your backend skills with advanced patterns.
+
+Custom Annotations
+
+Example: @LogExecutionTime, @RequireTenant
+
+Audit Logging
+
+Store user actions, CRUD history in audit tables
+
+Monitoring
+
+Add Prometheus + Grafana dashboards for metrics
+
+DSA & Design Patterns
+
+Implement Observer, Factory, Strategy patterns in relevant places
+
+Use Priority Queues or Graph algorithms in analytics
+
+🔹 PHASE 7: DevOps & Deployment
+
+Goal: Make it production-ready.
+
+Dockerize Services
+
+Docker Compose for Postgres, Redis, RabbitMQ, Microservices
+
+Kubernetes (Optional)
+
+Minikube for local orchestration
+
+Helm charts
+
+Deploy to Azure VM
+
+Nginx reverse proxy
+
+CI/CD pipeline with GitHub Actions
+
+🔹 PHASE 8: Finishing Touches
+
+Goal: Make it a polished SaaS-like system.
+
+Reports & File Handling
+
+CSV/Excel report endpoints
+
+File uploads with metadata
+
+Email Notifications
+
+Send alert emails on failed trades, large transactions
+
+Realtime Notification System
+
+Push notifications via WebSocket & frontend alerts
+
+📦 Dependencies Breakdown
+
+Here’s what you’ll start adding step by step (don’t add all at once):
+
+Feature	Dependencies
+Spring Boot Core	spring-boot-starter-web, spring-boot-starter-data-jpa
+DB Migration	flyway-core or liquibase-core
+Security	spring-boot-starter-security, jjwt
+Swagger Docs	springdoc-openapi-starter-webmvc-ui
+WebSocket	spring-boot-starter-websocket
+Messaging	spring-boot-starter-amqp
+Caching	spring-boot-starter-data-redis
+Eureka	spring-cloud-starter-netflix-eureka-server, spring-cloud-starter-netflix-eureka-client
+API Gateway	spring-cloud-starter-gateway
+Metrics	micrometer-registry-prometheus
+Testing	spring-boot-starter-test, mockito-core
+
+
+1. Scope of Multi-Tenancy: schema-per-tenant 
+2. Microservices or Monolith First: starting as a monolith 
+3. Real-Time Data Domain: Simulate stock trades (high-frequency) 
+4. Frontend Complexity: Backend first, frontend later!
