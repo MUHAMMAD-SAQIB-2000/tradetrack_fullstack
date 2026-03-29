@@ -1,4 +1,4 @@
-﻿package com.tradetrack;
+package com.tradetrack;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

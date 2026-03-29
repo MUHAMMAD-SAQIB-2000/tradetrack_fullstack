@@ -1,4 +1,4 @@
-﻿package com.tradetrack.service;
+package com.tradetrack.service;
 
 import com.tradetrack.domain.Trade;
 import com.tradetrack.domain.TradeSide;

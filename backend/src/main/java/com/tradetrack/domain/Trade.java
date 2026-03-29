@@ -1,4 +1,4 @@
-﻿package com.tradetrack.domain;
+package com.tradetrack.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

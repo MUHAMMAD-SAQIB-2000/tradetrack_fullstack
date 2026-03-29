@@ -1,4 +1,4 @@
-﻿package com.tradetrack.repository;
+package com.tradetrack.repository;
 
 import com.tradetrack.domain.User;
 import org.springframework.data.jpa.repository.JpaRepository;

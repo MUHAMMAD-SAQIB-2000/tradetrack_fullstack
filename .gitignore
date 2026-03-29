@@ -2,3 +2,4 @@ tradetrack.code-workspace
 
 # Maven
 backend/target/
+backend/.idea/

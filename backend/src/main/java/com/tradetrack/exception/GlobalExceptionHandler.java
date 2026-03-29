@@ -1,4 +1,4 @@
-﻿package com.tradetrack.exception;
+package com.tradetrack.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

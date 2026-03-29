@@ -1,4 +1,4 @@
-﻿package com.tradetrack.domain;
+package com.tradetrack.domain;
 
 public enum TradeSide {
     BUY,

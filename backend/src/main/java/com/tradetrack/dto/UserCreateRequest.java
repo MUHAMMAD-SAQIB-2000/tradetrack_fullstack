@@ -1,4 +1,4 @@
-﻿package com.tradetrack.dto;
+package com.tradetrack.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

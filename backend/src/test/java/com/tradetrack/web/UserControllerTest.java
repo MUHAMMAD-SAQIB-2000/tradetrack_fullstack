@@ -1,4 +1,4 @@
-﻿package com.tradetrack.web;
+package com.tradetrack.web;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tradetrack.dto.UserCreateRequest;

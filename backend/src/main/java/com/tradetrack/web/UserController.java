@@ -1,4 +1,4 @@
-﻿package com.tradetrack.web;
+package com.tradetrack.web;
 
 import com.tradetrack.dto.UserCreateRequest;
 import com.tradetrack.dto.UserResponse;

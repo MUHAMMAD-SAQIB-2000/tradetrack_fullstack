@@ -1,4 +1,4 @@
-﻿package com.tradetrack.exception;
+package com.tradetrack.exception;
 
 public class ResourceNotFoundException extends RuntimeException {
 
